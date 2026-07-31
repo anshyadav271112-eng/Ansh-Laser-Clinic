@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ansh Laser Clinic | Advanced Laser & Therapy Solutions</title>
+    <style>
+        :root {
+            --primary: #0077b6;
+            --secondary: #00b4d8;
+            --dark: #1d3557;
+            --light: #f8f9fa;
+            --accent: #e63946;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo h1 {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .logo span {
+            color: var(--dark);
+            font-size: 0.9rem;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Page Content Routing */
+        .page {
+            display: none;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            min-height: 60vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Banner / Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,119,182,0.8), rgba(29,53,87,0.8)), url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80') center/cover;
+            color: white;
+            padding: 5rem 2rem;
+            text-align: center;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 0.8rem 1.8rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Treatments Grid */
+        .treatment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .category-title {
+            grid-column: 1 / -1;
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--primary);
+        }
+
+        .card h4 {
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Before & After Gallery */
+        .ba-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .ba-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .ba-images {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .ba-images div {
+            flex: 1;
+        }
+
+        .ba-images img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .ba-images label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-top: 4px;
+            color: var(--dark);
+        }
+
+        /* Contact Details */
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <h1>ANSH LASER CLINIC</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+                    <li><a onclick="showPage('about')" id="nav-about">About Us</a></li>
+                    <li><a onclick="showPage('treatments')" id="nav-treatments">500+ Treatments</a></li>
+                    <li><a onclick="showPage('contact')" id="nav-contact">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page 1: Home -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <h2>Advanced Laser & Therapy Treatments</h2>
+            <p> Dr. DIMPLE YADAV (DK) 
+                  (9813672790)
+            </p>
+            <button class="btn" onclick="showPage('contact')">Book Appointment</button>
+        </div>
+        <div style="text-align: center; margin: 3rem 0;">
+            <h3>Welcome to Ansh Laser Clinic</h3>
+            <p style="max-width: 800px; margin: 1rem auto;">We offer comprehensive non-surgical and laser therapy solutions. Our treatments are safe, clinically proven, and tailored to give you optimal results for skin, hair, and body concerns.</p>
+        </div>
+    </section>
+
+    <!-- Page 2: About Us -->
+    <section id="about" class="page">
+        <h2>About Ansh Laser Clinic</h2>
+        <div style="margin-top: 1.5rem; background: white; padding: 2rem; border-radius: 8px;">
+            <p>Located at Main Bhagat Singh Chowk, Dharuhera (Haryana), <strong>Ansh Laser Clinic</strong> is dedicated to delivering high-quality aesthetic and dermatological care.</p>
+            <br>
+            <p>Equipped with ISO Certified laser systems and modern clinical therapies, our goal is to provide safe, effective, and tailored treatments for all skin types. Whether you are seeking laser hair reduction, pigmentation removal, anti-aging therapies, or acne management, our team ensures personalized care under high clinical standards.</p>
+        </div>
+    </section>
+
+    <!-- Page 3: Treatments (50 Listed Items) -->
+    <section id="treatments" class="page">
+        <h2>Our 50 Specialized Treatments & Therapies</h2>
+
+        <h3 class="category-title">1. Laser Treatments</h3>
+        <div class="treatment-grid">
+            <div class="card"><h4>1. Full Body Laser Hair treatment </h4></div>
+            <div class="card"><h4>2. Facial Laser Hair Reduction</h4></div>
+            <div class="card"><h4>3. Q-Switched Nd:YAG Laser</h4></div>
+            <div class="card"><h4>4. Tattoo Removal Laser</h4></div>
+            <div class="card"><h4>5. Carbon Laser Peel </h4></div>
+            <div class="card"><h4>6. Laser Acne Scar Resurfacing</h4></div>
+            <div class="card"><h4>7. Fractional CO2 Laser Therapy</h4></div>
+            <div class="card"><h4>8. Laser Skin Tightening</h4></div>
+            <div class="card"><h4>9. Laser Pigmentation Removal</h4></div>
+            <div class="card"><h4>10. Laser Stretch Mark Reduction</h4></div>
+            <div class="card"><h4>11. Laser Freckle & Age Spot Removal</h4></div>
+            <div class="card"><h4>12. Vascular Lesion Laser Therapy</h4></div>
+            <div class="card"><h4>13. Laser Birthmark Removal</h4></div>
+            <div class="card"><h4>14. Laser Whitening Treatment</h4></div>
+            <div class="card"><h4>15. Laser Lip Rejuvenation</h4></div>
+        </div>
+
+        <h3 class="category-title">2. Facial & Skin Therapies</h3>
+        <div class="treatment-grid">
+            <div class="card"><h4>16. HydraFacial Deep Cleansing</h4></div>
+            <div class="card"><h4>17. Chemical Peeling (Glycolic/Salicylic)</h4></div>
+            <div class="card"><h4>18. Microdermabrasion (Skin Polishing)</h4></div>
+            <div class="card"><h4>19. Vampire Facial (PRP for Face)</h4></div>
+            <div class="card"><h4>20. Dermaroller Microneedling</h4></div>
+            <div class="card"><h4>21. RF (Radiofrequency) Skin Tightening</h4></div>
+            <div class="card"><h4>22. Anti-Pigmentation Therapy</h4></div>
+            <div class="card"><h4>23. Active Acne & Pimple Therapy</h4></div>
+            <div class="card"><h4>24. Melasma Treatment Therapy</h4></div>
+            <div class="card"><h4>25. Dark Circle Reduction Therapy</h4></div>
+            <div class="card"><h4>26. Anti-Aging & Wrinkle Therapy</h4></div>
+            <div class="card"><h4>27. Skin Brightening Infusion Therapy</h4></div>
+            <div class="card"><h4>28. Open Pores Minimizing Therapy</h4></div>
+            <div class="card"><h4>29. LED Light Phototherapy</h4></div>
+            <div class="card"><h4>30. Oxygeno Revitalizing Facial</h4></div>
+        </div>
+
+        <h3 class="category-title">3. Hair Restoration Therapies</h3>
+        <div class="treatment-grid">
+            <div class="card"><h4>31. PRP Hair Regrowth Therapy</h4></div>
+            <div class="card"><h4>32. Hair Loss Prevention Therapy</h4></div>
+            <div class="card"><h4>33. Mesotherapy for Scalp</h4></div>
+            <div class="card"><h4>34. Anti-Dandruff Scalp Treatment</h4></div>
+            <div class="card"><h4>35. Scalp Micro Pigment (SMP)</h4></div>
+            <div class="card"><h4>36. Alopecia Areata Tretment </h4></div>
+            <div class="card"><h4>37. Scalp Microneedling</h4></div>
+            <div class="card"><h4>38. Hair Strengthening & Nourishing Therapy</h4></div>
+        </div>
+
+        <h3 class="category-title">4. Body & Advanced Clinical Therapies</h3>
+        <div class="treatment-grid">
+            <div class="card"><h4>39. Mole & Skin Tag Removal Therapy</h4></div>
+            <div class="card"><h4>40. Wart Removal Therapy</h4></div>
+            <div class="card"><h4>41. Body Contouring Therapy</h4></div>
+            <div class="card"><h4>42. Double Chin Reduction Therapy</h4></div>
+            <div class="card"><h4>43. Cellulite Reduction Therapy</h4></div>
+            <div class="card"><h4>44. PMU </h4></div>
+            <div class="card"><h4>45. Keloid & Hypertrophic Scar Therapy</h4></div>
+            <div class="card"><h4>46. Nail Fungus Laser Therapy</h4></div>
+            <div class="card"><h4>47. Cryotherapy for Skin Lesions</h4></div>
+            <div class="card"><h4>48. High-Intensity Focused Ultrasound (HIFU)</h4></div>
+            <div class="card"><h4>49. Post-Inflammatory Hyperpigmentation Care</h4></div>
+            <div class="card"><h4>50. Non-Surgical Face Lift Therapy</h4></div>
+        </div>
+    </section>
+    <!-- Page 5: Contact Us -->
+    <section id="contact" class="page">
+        <h2>Contact & Appointment</h2>
+        <div class="contact-info">
+            <div class="info-box">
+                <h3>Get In Touch</h3>
+                <br>
+                <p><strong>Clinic Name:</strong> Ansh Laser Clinic</p>
+                <p><strong>Address:</strong> Main Bhagat Singh Chowk, Dharuhera, Haryana</p>
+                <p><strong>Phone:</strong> <a href="tel:9813672790" style="color:var(--primary);">+91 9813672790</a></p>
+                <p><strong>Hours:</strong> Mon - Sun: 10:00 AM - 7:00 PM</p>
+                <br>
+                <a href="https://wa.me/919813672790" target="_blank" class="btn" style="background-color: #25D366;">Book via WhatsApp</a>
+            </div>
+
+            <div class="info-box">
+                <h3>Send Us a Message</h3>
+                <form onsubmit="event.preventDefault(); alert('Message sent successfully! We will contact you soon.');">
+                    <div style="margin-bottom: 1rem;">
+                        <input type="text" placeholder="Your Name" required style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <input type="tel" placeholder="Your Phone Number" required style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px;">
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <textarea rows="4" placeholder="Treatment Interested In (e.g., Tattoo Removal, Hair PRP)" style="width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Ansh Laser Clinic, Dharuhera. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Tab Navigation Script -->
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Remove active status from all links
+            const navLinks = document.querySelectorAll('nav a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            // Show selected page & set active link
+            document.getElementById(pageId).classList.add('active');
+            document.getElementById('nav-' + pageId).classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
